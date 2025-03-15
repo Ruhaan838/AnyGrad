@@ -71,7 +71,9 @@ jobs:
       - name: Upgrade pip, setuptools, wheel and install twine
         run: python -m pip install --upgrade pip setuptools wheel twine
       - name: Check distributions before upload
-        run: python -m twine check dist/*
+        run: |
+          files=$(find dist/ -type f \( -name "*.whl" -o -name "*.tar.gz" \))
+          python -m twine check $files
       - name: Publish to PyPI
         env:
           PYPI_API_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
