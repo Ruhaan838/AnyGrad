@@ -77,4 +77,6 @@ jobs:
       - name: Publish to PyPI
         env:
           PYPI_API_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
-        run: python -m twine upload dist/* --username __token__ --password "$PYPI_API_TOKEN"
+        run: |
+          files=$(find dist/ -type f \( -name "*.whl" -o -name "*.tar.gz" \))
+          python -m twine upload $files --username __token__ --password "$PYPI_API_TOKEN"
